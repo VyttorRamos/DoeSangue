@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doe Sangue — Vale do Paraíba | Guia de Hemocentros</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="urgencia-bar">
+  <i class="ph-fill ph-drop"></i> <strong>O estoque de sangue precisa de você!</strong> Cada doação salva até 4 vidas.
+  <a href="#pontos">Ver pontos de coleta <i class="ph ph-arrow-right"></i></a>
+</div>
+
+<section class="hero">
+  <nav class="hero-nav">
+    <a href="#sobre">Por que doar?</a>
+    <a href="#pontos">Hemocentros</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#requisitos">Requisitos</a>
+    <a href="#dicas">Dicas</a>
+  </nav>
+
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="ph-fill ph-drop"></i> Hemocentros — SP</div>
+    <h1>Doe Sangue.<br><em>Salve Vidas.</em></h1>
+    <p class="hero-sub">Guia oficial dos Hemocentros de Taubaté e São José dos Campos. Endereços, horários e requisitos para a sua doação.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>2</strong><span>Polos Oficiais</span></div>
+      <div class="hero-stat"><strong>4</strong><span>Vidas salvas/doação</span></div>
+      <div class="hero-stat"><strong>90 min</strong><span>Duração média</span></div>
+      <div class="hero-stat"><strong>1,9%</strong><span>Doam no Brasil</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="numeros">
+  <div class="section-inner">
+    <div class="numeros-grid">
+      <div class="num-item"><strong>3.500+</strong><span>Transfusões/mês em SJC</span></div>
+      <div class="num-item"><strong>800+</strong><span>Transfusões/mês em Taubaté</span></div>
+      <div class="num-item"><strong>30+</strong><span>Hospitais atendidos</span></div>
+      <div class="num-item"><strong>100mil</strong><span>Bolsas/ano pelo Hemocentro USP</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pontos">
+  <div class="section-inner">
+    <p class="section-label">Onde Doar</p>
+    <h2 class="section-title">Hemocentros Principais</h2>
+    <p class="section-desc" style="margin-bottom:30px">As maiores unidades de coleta, processamento e distribuição de sangue do Vale do Paraíba.</p>
+
+    <div class="busca-bar">
+      <div class="input-wrap">
+        <i class="ph ph-magnifying-glass"></i>
+        <input type="text" class="busca-input" id="buscaInput" placeholder="Buscar por cidade ou nome..." oninput="buscar()">
+      </div>
+    </div>
+
+    <div class="filtros-wrap">
+      <div class="filtros">
+        <button class="active" data-cat="todos" onclick="filtrar('todos',this)">Ambas as cidades</button>
+        <button data-cat="taubate" onclick="filtrar('taubate',this)">Taubaté</button>
+        <button data-cat="sjc" onclick="filtrar('sjc',this)">São José dos Campos</button>
+      </div>
+    </div>
+    <p id="contagem"></p>
+    <div id="lista"></div>
+  </div>
+</section>
+
+<section id="mapa">
+  <div class="section-inner">
+    <p class="section-label">Localização</p>
+    <h2 class="section-title">Mapa da Rede de Sangue</h2>
+    <p class="section-desc" style="margin-bottom:32px">Clique em qualquer marcador para ver os detalhes da unidade.</p>
+    <div class="mapa-wrap">
+      <div class="mapa-header">
+        <h3><i class="ph ph-map-trifold"></i> Vale do Paraíba Paulista</h3>
+        <div class="mapa-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#B22222"></div>Taubaté</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#1A5276"></div>SJC</div>
+        </div>
+      </div>
+      <div id="map"></div>
+    </div>
+  </div>
+</section>
+
+<section id="requisitos">
+  <div class="section-inner">
+    <p class="section-label" style="color:#FFB3B3">Elegibilidade</p>
+    <h2 class="section-title" style="color:#fff">Requisitos Básicos</h2>
+    <div class="req-grid">
+      <div class="req-col">
+        <h3><i class="ph-fill ph-check-circle" style="color: #4CAF50;"></i> Você PODE doar se...</h3>
+        <ul class="req-list">
+          <li><i class="ph ph-calendar-blank ic"></i>Tiver entre <strong>16 e 69 anos</strong></li>
+          <li><i class="ph ph-scales ic"></i>Pesar acima de <strong>50 kg</strong></li>
+          <li><i class="ph ph-heartbeat ic"></i>Estiver com boa saúde no dia da doação</li>
+          <li><i class="ph ph-identification-card ic"></i>Apresentar documento oficial com foto</li>
+          <li><i class="ph ph-moon ic"></i>Tiver dormido pelo menos <strong>6 horas</strong></li>
+          <li><i class="ph ph-fork-knife ic"></i>Estiver <strong>bem alimentado</strong> (sem jejum)</li>
+          <li><i class="ph ph-pill ic"></i>Diabético controlado <strong>sem insulina</strong></li>
+        </ul>
+        <div class="req-box">
+          <p><i class="ph ph-lightbulb"></i> <strong>Antes de ir:</strong> café preto, chá, suco, torrada ou frutas. Evite gorduras nas 3h antes.</p>
+        </div>
+      </div>
+      <div class="req-col">
+        <h3><i class="ph-fill ph-x-circle" style="color: #F44336;"></i> Você NÃO pode doar se...</h3>
+        <ul class="req-list">
+          <li><i class="ph ph-thermometer ic"></i>Estiver gripado, com febre ou mal-estar</li>
+          <li><i class="ph ph-beer-bottle ic"></i>Ingeriu bebida alcoólica nas últimas <strong>12h</strong></li>
+          <li><i class="ph ph-needle ic"></i>Fez tatuagem/piercing nos últimos <strong>12 meses</strong></li>
+          <li><i class="ph ph-pill ic"></i>Tomou antibiótico nos últimos <strong>15 dias</strong></li>
+          <li><i class="ph ph-baby ic"></i>Estiver grávida ou amamentando</li>
+          <li><i class="ph ph-bandaids ic"></i>Fez cirurgia de grande porte nos últimos <strong>6 meses</strong></li>
+        </ul>
+        <div class="req-box">
+          <p><i class="ph ph-warning"></i> A equipe do hemocentro fará uma triagem gratuita antes da coleta para avaliar sua aptidão.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dicas">
+  <div class="section-inner">
+    <p class="section-label">Prepare-se</p>
+    <h2 class="section-title">Dicas para uma boa doação</h2>
+    <div class="dicas-grid">
+      <div class="dica-card"><i class="ph ph-fork-knife dica-icon"></i><h4>Coma antes</h4><p>Não vá em jejum. Coma frutas ou pão nas 3h antes.</p></div>
+      <div class="dica-card"><i class="ph ph-drop dica-icon"></i><h4>Hidrate-se</h4><p>Beba bastante água antes e depois da doação.</p></div>
+      <div class="dica-card"><i class="ph ph-moon dica-icon"></i><h4>Durma 6h+</h4><p>Descanse bem e evite esforço físico intenso no dia.</p></div>
+      <div class="dica-card"><i class="ph ph-identification-card dica-icon"></i><h4>Documento</h4><p>Sem RG ou CNH originais, a doação não acontece.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-title"><i class="ph-fill ph-drop"></i> Doe Sangue — Vale do Paraíba</div>
+  <p>Guia de Hemocentros Oficiais do Vale do Paraíba Paulista</p>
+  <div class="footer-links">
+    <a href="https://www.hemocentro.fmrp.usp.br/taubate/" target="_blank">Hemonúcleo Taubaté / USP</a>
+    <a href="https://www.shhsjc.com.br" target="_blank">Banco de Sangue SJC</a>
+  </div>
+  <div class="footer-credits">Projeto Acadêmico — Análise e Desenvolvimento de Sistemas | SENAI<br>Dados: Hemocentro RP/USP e SHH-SJC</div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-wrap">
+    <div class="modal" id="modal">
+      <div class="modal-head" id="modalHead"></div>
+      <div class="modal-body">
+        <p id="modalDesc" class="modal-desc"></p>
+        <div class="modal-grid" id="modalGrid"></div>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+    <button class="modal-close" onclick="fecharModal()"><i class="ph ph-x"></i></button>
+  </div>
+</div>
+
+<button id="darkModeToggle" title="Alternar Tema"><i class="ph-fill ph-moon"></i></button>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="script/script.js"></script>
+</body>
+</html>
